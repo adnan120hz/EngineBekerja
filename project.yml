@@ -1,6 +1,6 @@
-name: FlagFlipper
+name: WorkGlass
 options:
-  bundleIdPrefix: me.romashka
+  bundleIdPrefix: com.adnan120hz
   deploymentTarget:
     iOS: '17.0'
 settings:
@@ -39,8 +39,8 @@ targets:
         embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: me.romashka.FlagFlipper
-        PRODUCT_NAME: FlagFlipper
+        PRODUCT_BUNDLE_IDENTIFIER: com.adnan120hz.workglass
+        PRODUCT_NAME: WorkGlass
         INFOPLIST_FILE: App/Info.plist
         SWIFT_OBJC_BRIDGING_HEADER: App/BridgingHeader.h
         CODE_SIGNING_ALLOWED: NO

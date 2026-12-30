@@ -1,0 +1,45 @@
+name: Build WorkGlass Unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -n 1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+      - name: Build unsigned app
+        run: |
+          xcodebuild \
+            -project FlagFlipper.xcodeproj \
+            -target FlagFlipper \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            SYMROOT="$PWD/build" \
+            build
+      - name: Package IPA
+        run: |
+          APP=$(find build -name "WorkGlass.app" -type d | head -n 1)
+          echo "APP=$APP"
+          test -n "$APP"
+          rm -rf Payload WorkGlass.ipa
+          mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry WorkGlass.ipa Payload
+          ls -lh WorkGlass.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkGlass-ipa
+          path: WorkGlass.ipa
